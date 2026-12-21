@@ -1,0 +1,77 @@
+DAMIER — V3
+
+Ouvre index.html par double-clic dans un navigateur récent.
+Garde les fichiers .js et .css à côté de index.html. Aucun serveur requis.
+
+Clique sur une pièce blanche puis sur une case marquée. Pour une rafle,
+sélectionne chaque case d’arrivée intermédiaire. Le bouton # affiche les numéros.
+La notation 31–26 indique un déplacement, 32×21 une prise.
+
+Parcours donne accès aux 99 leçons. Clique sur les segments de la barre
+d’exercice pour passer d’une position à l’autre. Entraînement permet de
+revoir les difficultés et de lancer une évaluation par niveau.
+Les positions tactiques visent un motif précis et une réponse noire forcée.
+Une autre suite légale peut être intéressante sans répondre à la consigne.
+
+Les réglages permettent de transférer la progression au format JSON.
+La sauvegarde automatique dépend du navigateur et du chemin du fichier.
+Exporte avant de déplacer le dossier ou de supprimer les données de navigation.
+
+Jouer et analyser
+Le niveau 9 propose 60 exercices. Choisis un plan réalisable avant de le jouer.
+Le niveau 10 ajoute 50 positions, de l’ouverture à la conversion de l’avantage.
+
+Le menu Jouer permet de choisir les blancs ou les noirs face à l’ordinateur,
+ou de jouer à deux sur le même écran. Chaque coup est enregistré localement.
+Après une fermeture, ouvre Jouer puis Reprendre la dernière partie ou Mes parties.
+Le damier libre permet de composer une position et de choisir le camp au trait.
+Pour étudier les deux camps, choisis « Analyser et jouer à deux ».
+
+Clique sur un coup de la liste pour retrouver la position. La flèche de gauche
+revient en arrière sans effacer la suite. La flèche de droite rejoue un coup.
+La commande Variante démarre une nouvelle partie à la position affichée.
+Le calendrier de nulle et les répétitions repartent de zéro dans une variante.
+
+Analyser compare les premiers coups et leurs suites. Une valeur positive favorise
+le joueur au trait. Une valeur proche de 1 représente environ un pion.
+Analyser la partie signale les occasions manquées selon une recherche rapide.
+Face à l’ordinateur, le bilan examine tes propres coups. Les conseils restent
+approximatifs, notamment en finale. Le moteur ne consulte aucune base externe.
+
+Les trois parties commentées sont des simulations originales. Lecture avance
+au ralenti jusqu’au prochain commentaire. Moment clé suivant y va directement.
+Pour reprendre la main, choisis Variante. Pour tester une autre disposition,
+choisis Modifier la position.
+
+Niveaux 4 à 8
+Les niveaux 4 à 8 proposent 310 exercices de stratégie. Avant ton premier
+coup, « Comparer deux coups » permet de choisir entre deux positions.
+Les cases dorées indiquent le trajet. Chaque exercice vise un objectif précis.
+En partie, il faut aussi considérer la suite et les autres plans possibles.
+
+Réviser présente les positions du jour puis le calendrier à venir.
+Une réussite autonome à l’échéance avance d’un palier (1, 3, 7, 14, 30 jours).
+Une erreur ou la solution consultée remet la position en révision immédiate.
+Une réussite avec aide la reporte au lendemain. Le meilleur résultat est conservé.
+Progression détaille les résultats par compétence en cliquant sur chaque barre.
+
+La V3 reprend les sauvegardes V1 et V2. Faute de dates dans les données V1,
+les exercices déjà tentés sont proposés en révision dès la première ouverture.
+Les statistiques de tentatives commencent avec la V2.
+
+Repères pédagogiques
+Marchand de bois — cours de la FMJD, page 13
+https://www.fmjd.org/promo/magic/downloads/fr/roozenburgcourse.pdf#page=13
+Tenaille — Damier Club du Léman, page 62
+https://damierclubduleman.org/pdf/les-enchainements.pdf#page=62
+Finale dame contre dame — livret de la FFJD, article 6.4
+https://www.ffjd.fr/fichiers/livres/livret-ffjd.pdf#page=4
+Les exercices sont générés localement. Ces références sont facultatives.
+
+Règles de nulle utilisées pour les parties, FMJD, annexe 1, article 6
+https://www.fmjd.org/docs/Annex_1.pdf#page=6
+
+Pour repartir de zéro, ouvre Réglages puis « Effacer ma progression ».
+Tu peux exporter une copie avant de confirmer. L’effacement concerne les
+exercices, les évaluations, les statistiques et les révisions des dix niveaux.
+Les parties enregistrées et les réglages sont conservés.

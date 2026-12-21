@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Damier · Apprendre les dames</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="bar">
+<button class="brand" onclick="catalog()"><svg width="37" height="37" viewBox="0 0 40 40"><rect x="1" y="1" width="38" height="38" rx="11" fill="#146452"/><g fill="#fff9e9"><circle cx="13" cy="13" r="6"/><circle cx="27" cy="27" r="6"/><path d="M21 7h12v12H21zM7 21h12v12H7z" opacity=".42"/></g></svg>Damier</button>
+<nav><button id="learnNav" class="active" onclick="catalog()" data-icon="book">Parcours</button><button onclick="training()" data-icon="target">Entraînement</button><button onclick="reviews()" data-icon="reset">Réviser<span id="due"></span></button><button id="playNav" onclick="arena.menu()" data-icon="play">Jouer</button><button onclick="stats()" data-icon="chart">Progression</button></nav>
+<button class="round" onclick="settings()" data-icon="gear" aria-label="Réglages"></button>
+</div></header>
+<main>
+<div class="top gameTop"><button onclick="arena.menu()"><span class="badge">Jouer</span> Parties et analyse ▾</button><button onclick="openItem(data.id)">← Ma leçon</button></div>
+<div class="top lessonTop"><button onclick="catalog()" id="crumb"></button><div class="pages"><button aria-label="Leçon précédente" onclick="changeLesson(-1)" data-icon="left" id="prev"></button><span id="counter"></span><button aria-label="Leçon suivante" onclick="changeLesson(1)" data-icon="right" id="next"></button></div></div>
+<div class="layout">
+<section class="game">
+<div id="board" aria-label="Damier"></div>
+<div class="tools"><span id="turn"></span><div><button data-icon="undo" aria-label="Annuler le coup" title="Annuler le coup" onclick="undo()" id="undoBtn"></button><button id="resetBtn" data-icon="reset" title="Recommencer" aria-label="Recommencer" onclick="resetGame()"></button><button data-icon="hash" title="Numéros des cases" aria-label="Numéros des cases" id="nums" onclick="toggleNumbers()"></button></div></div>
+</section>
+<section class="panel" id="panel"></section>
+</div>
+<p id="warning" hidden>Stockage indisponible. Exporte ta progression depuis les réglages avant de fermer.</p>
+</main>
+<dialog id="modal"></dialog>
+<script src="rules.js"></script><script src="positions.js"></script><script src="lessons.js"></script><script src="strategy.js"></script><script src="engine.js"></script><script src="mastery.js"></script><script src="studies.js"></script><script src="arena.js"></script><script src="progression.js"></script><script src="app.js"></script>
+</body></html>
