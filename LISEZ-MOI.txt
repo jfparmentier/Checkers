@@ -1,5 +1,8 @@
 DAMIER — V3
 
+Choisis Français ou English en haut à droite. Le navigateur conserve ce choix.
+To switch to English, open index.html and select English at the top right.
+
 Ouvre index.html par double-clic dans un navigateur récent.
 Garde les fichiers .js et .css à côté de index.html. Aucun serveur requis.
 

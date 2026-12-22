@@ -184,3 +184,14 @@ button.danger{color:#a33126;border-color:#e4b7b2}
 button.danger:hover{color:#86241b;background:#ffefeb}
 .actions button.danger{background:#a33126;color:white;border-color:#a33126}
 .actions button.danger:hover{background:#85241a}
+.preferences{display:flex;align-items:center;gap:12px}
+#language{width:auto;margin:0;padding:8px 9px;border-radius:10px;font-size:14px;font-weight:600;background:white;color:var(--ink);cursor:pointer}
+#language:focus-visible{outline:2px solid var(--green)}
+@media(min-width:741px) and (max-width:1070px){
+ nav{left:50%}
+ nav button{padding-inline:6px}
+ .preferences{gap:5px}
+ #language{padding-inline:4px;font-size:12px}
+}
+@media(min-width:741px) and (max-width:790px){nav button{font-size:11px;padding-inline:4px}}
+@media(max-width:400px){#language{font-size:12px;padding:8px 4px}.preferences{gap:6px}}

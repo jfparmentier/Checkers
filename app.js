@@ -15,6 +15,7 @@ const paths={
 const icon=(k,n=19)=>`<svg aria-hidden="true" width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[k]}"/></svg>`
 const $=id=>document.getElementById(id)
 document.querySelectorAll('[data-icon]').forEach(el=>el.insertAdjacentHTML('afterbegin',icon(el.dataset.icon)))
+language.init()
 const key='damier-v1',all=lessons.flatMap((l,i)=>l.items.map((_,j)=>i+'-'+j))
 function valid(d){
  return d&&arena.validGames(d.games)&&scheduleValid(d)&&(!d.scores||typeof d.scores==='object')&&all.includes(d.id)&&d.results&&typeof d.results==='object'&&!Array.isArray(d.results)&&Object.keys(d.results).every(k=>all.includes(k)&&[0,1,2].includes(d.results[k]))
@@ -51,6 +52,7 @@ function render(){
  $('crumb').innerHTML=`<span class="badge">Niveau ${t+1}</span> ${levels[t]} ${icon('down',16)}`
  $('counter').textContent='Leçon '+(index-lessons.findIndex(x=>x.level===t)+1)+' sur '+lessons.filter(x=>x.level===t).length
  $('prev').disabled=!index;$('next').disabled=index===lessons.length-1
+ language.localize(document.querySelector('.lessonTop'))
  if(planning)return planStep()
  const progress=ids(index).map((id,j)=>`<button class="${j===num?'current':data.results[id]?'done':''}" aria-label="Exercice ${j+1}" onclick="openItem('${id}')"></button>`).join('')
  const goal=example?(finished?'Exemple terminé':'Exemple de la leçon'):finished?(preview?'Démonstration terminée':'Bien joué !'):error?'À revoir':busy?'Observe la suite':history.length&&t>=3?'Termine la suite · '+l[3]:history.length?(lines[0].length===1?'À toi de reprendre !':'Prépare le deuxième sacrifice.') : l[3]
@@ -71,6 +73,7 @@ function render(){
   $('panel').querySelector('p').remove()
   $('panel').querySelector('.actions').innerHTML=finished||error?'<button class="primary" onclick="advance()">Continuer →</button>':'<button onclick="openItem(data.id)">Quitter le test</button>'
  }
+ language.localize($('panel'))
  draw()
 }
 function draw(){
@@ -84,7 +87,7 @@ function draw(){
  const j=Math.floor(i/2)+1
  if(i%10!==col(j)){board.append(document.createElement('div'));continue}
  const b=document.createElement('button'),v=visible[j]
- b.setAttribute('aria-label','Case '+j+' '+(v?(['','pion','dame'][Math.abs(v)]+(v>0?' blanc':' noir')):'libre'))
+ b.setAttribute('aria-label','Case '+j+' '+(v?(Math.abs(v)===2?(v>0?'dame blanche':'dame noire'):(v>0?'pion blanc':'pion noir')):'libre'))
  b.className=route.at(-1)===j?'sel':options.includes(j)?'dest':last.includes(j)?'last':''
  b.innerHTML=(data.numbers?'<small>'+j+'</small>':'')+(v?`<span class="disc ${v<0?'black':''}">${Math.abs(v)===2?icon('crown'):''}</span>`:'')
  b.onclick=()=>arena.active?arena.tap(j):choose(j)
@@ -94,6 +97,7 @@ function draw(){
  $('undoBtn').disabled=busy||(!history.length&&!route.length&&!finished&&!error)
  $('nums').classList.toggle('on',!!data.numbers)
  if(arena.active)arena.status()
+ language.localize(document.querySelector('.game'))
 }
 function toggleNumbers(){data.numbers=!data.numbers;save();draw()}
 function hint(){
@@ -110,7 +114,7 @@ function undo(){
  const h=history.pop();a=h.a;lines=h.lines;last=[];note='';error=false;render()
 }
 function choose(j){
- if(planning){$('planNote').textContent='Choisis d’abord un des trois plans.';return}
+ if(planning){$('planNote').textContent='Choisis d’abord un des trois plans.';language.localize($('planNote'));return}
  if(busy||finished||error)return
  const M=moves(a)
  if(route.length<=1&&a[j]>0&&M.some(m=>m.p[0]===j)){
@@ -194,7 +198,7 @@ function demo(other=false){
 function popup(title,body){
  const d=$('modal');d.classList.remove('wide')
  d.innerHTML=`<div class="line"><h2>${title}</h2><button class="close" onclick="$('modal').close()" aria-label="Fermer">${icon('close')}</button></div>`+body
- d.showModal();d.scrollTop=0
+ language.localize(d);d.showModal();d.scrollTop=0
 }
 function item(text,side,fn,active=false){
  return `<button class="item ${active?'active':''}" onclick="${fn}"><span>${text}</span><span>${side}</span></button>`
@@ -267,7 +271,7 @@ async function importData(input){
  try{
  const d=JSON.parse(await input.files[0].text())
  if(!valid(d))throw Error()
- if(confirm('Remplacer la progression actuelle par cette sauvegarde ?')){data=d;initSchedule();openItem(d.id)}
- }catch{alert('Sauvegarde invalide.')}
+ if(confirm(language.translate('Remplacer la progression actuelle par cette sauvegarde ?'))){data=d;initSchedule();openItem(d.id)}
+ }catch{alert(language.translate('Sauvegarde invalide.'))}
 }
 openItem(data.id)

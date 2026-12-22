@@ -1,6 +1,8 @@
 # Damier
 
-Damier est une application en français pour apprendre les **dames internationales sur un damier de 10 × 10 cases**. Elle propose 99 leçons et 630 exercices pour apprendre à anticiper une rafle, comparer deux coups et construire un plan de jeu.
+**🇫🇷 Français** · [🇬🇧 English](README.en.md)
+
+Damier est une application en français et en anglais pour apprendre les **dames internationales sur un damier de 10 × 10 cases**. Elle propose 99 leçons et 630 exercices pour apprendre à anticiper une rafle, comparer deux coups et construire un plan de jeu.
 
 L'application fonctionne **hors ligne**, sans compte, sans serveur et sans installation. Elle utilise HTML5, CSS et JavaScript natif.
 
@@ -9,6 +11,8 @@ L'application fonctionne **hors ligne**, sans compte, sans serveur et sans insta
 1. Sur la page GitHub du dépôt, choisissez **Code → Download ZIP** ou clonez le dépôt.
 2. Extrayez l'archive si vous avez téléchargé le ZIP. Gardez les fichiers JavaScript et CSS à côté de [`index.html`](index.html).
 3. Dans le dossier obtenu, ouvrez `index.html` par double-clic dans un navigateur récent.
+
+Le sélecteur **Français / English**, en haut à droite, change la langue sans interrompre une partie ni modifier votre progression. Le navigateur mémorise votre choix.
 
 Pour commencer, ouvrez **Parcours → Les fondamentaux → Le déplacement des pions**. Sélectionnez un pion blanc, puis une case marquée en jaune. Pour une rafle, sélectionnez chaque case d'arrivée dans l'ordre.
 
@@ -66,10 +70,10 @@ Le [guide d'utilisation](LISEZ-MOI.txt) complète ces instructions et rassemble 
 Aucune compilation ni dépendance externe n'est nécessaire pour jouer. Node.js permet d'exécuter les contrôles automatisés depuis la racine du projet. Dans un terminal compatible avec les commandes Unix, lancez la commande suivante.
 
 ```sh
-cat rules.js positions.js lessons.js strategy.js engine.js studies.js mastery.js progression.js tests/check.js | node
+cat rules.js positions.js lessons.js strategy.js engine.js studies.js mastery.js progression.js english.js language.js tests/check.js | node
 ```
 
-Les contrôles vérifient notamment les solutions des exercices, le calendrier de révision et les parties commentées. Les [instructions de test](tests/README.md) décrivent aussi la génération des banques d'exercices.
+Les contrôles vérifient notamment les solutions des exercices, le calendrier de révision, les parties commentées et les traductions. Les [instructions de test](tests/README.md) décrivent aussi la génération des banques d'exercices.
 
 ## Aide et contributions
 

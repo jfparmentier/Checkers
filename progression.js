@@ -50,7 +50,7 @@ function reviews(){
  const due=dueNow(),later=scheduled().filter(id=>data.schedule[id].due>today())
  function entry(id){
   const [i,j]=id.split('-').map(Number),r=data.schedule[id]
-  const date=new Date(r.due*day).toLocaleDateString('fr-FR',{day:'numeric',month:'short',timeZone:'UTC'})
+  const date=new Date(r.due*day).toLocaleDateString(language.locale,{day:'numeric',month:'short',timeZone:'UTC'})
   return item(lessons[i][1]+' · '+(j+1),r.due<=today()?'Revoir':date,`beginReview(['${id}'])`)
  }
  popup('Révisions',`<p>Après une réussite autonome, retrouve l’exercice dans 1, 3, 7, 14 puis 30 jours. Une erreur le remet à l’ordre du jour. Avec un indice, il revient demain.</p>
@@ -129,6 +129,7 @@ function planStep(){
  <div class="plans">${e.plans.map((p,i)=>`<button onclick="selectPlan(${i})"><b>${'ABC'[i]}</b>${p}</button>`).join('')}</div>
  <p id="planNote" role="status"></p>
  ${exam?'<button class="demo" onclick="openItem(data.id)">Quitter le test</button>':'<button class="demo" onclick="selectPlan(-1)">'+icon('bulb')+' Voir le plan et passer à la pratique</button>'}`
+ language.localize($('panel'))
  draw()
 }
 function selectPlan(i){
@@ -141,6 +142,7 @@ function selectPlan(i){
    const b=document.querySelectorAll('.plans button')[i]
    b.disabled=true
    $('planNote').textContent='Aucun coup ne remplit cette condition. '+l[4]
+   language.localize($('panel'))
    return
   }
  }

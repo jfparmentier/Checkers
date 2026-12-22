@@ -74,3 +74,26 @@ for(const l of lessons.filter(x=>x.level===8)){
  assert.equal(e.plans[e.answer],l[3])
  }
 }
+
+assert.equal(englishLessons.length,lessons.length)
+const toEnglish=text=>language.translate(text,'en')
+for(const [i,lesson] of lessons.entries()){
+ assert.equal(englishLessons[i].length,4)
+ for(const [j,text] of lesson.slice(1,5).entries()){
+  assert.equal(language.translate(text,'fr'),text)
+  assert.ok(toEnglish(text))
+  assert.equal(toEnglish(text),englishLessons[i][j])
+ }
+ for(const ex of lesson.items){
+  for(const text of [...(ex.plans||[]),ex.lesson,ex.goal,ex.hint].filter(Boolean))
+   assert.notEqual(toEnglish(text),text)
+ }
+}
+for(const g of studies)for(const text of [g.title,...Object.values(g.notes)]){
+ assert.ok(toEnglish(text))
+ assert.notEqual(toEnglish(text),text)
+}
+assert.equal(toEnglish('Leçon 3 sur 8'),'Lesson 3 of 8')
+assert.equal(toEnglish('Case 32 dame blanche'),'Square 32 white king')
+assert.equal(toEnglish('Coup joué · 31–27 (+0,45)'),'Move played · 31–27 (+0.45)')
+console.log('Traductions des leçons, des plans et des parties OK')

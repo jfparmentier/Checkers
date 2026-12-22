@@ -48,7 +48,7 @@ const arena=(()=>{
   $('opponent').onchange=()=>{$('strength').disabled=$('opponent').value==='0'}
  }
  function archive(){
-  popup('Mes parties',list().map((g,i)=>item(gameLabel(g)+' · '+new Date(g.date).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}),g.paths.length+' coups','arena.load('+i+')')).join('')+item('Retour au jeu','←','arena.menu()'))
+  popup('Mes parties',list().map((g,i)=>item(gameLabel(g)+' · '+new Date(g.date).toLocaleString(language.locale,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}),g.paths.length+' coups','arena.load('+i+')')).join('')+item('Retour au jeu','←','arena.menu()'))
  }
  function library(){
   popup('Parties commentées','<p>Trois parties pédagogiques simulées. Arrête-toi aux moments clés pour proposer ton coup ou explorer une variante.</p>'+studies.map((g,i)=>item(g.title,g.paths.length+' coups','arena.study('+i+')')).join('')+item('Retour au jeu','←','arena.menu()'))
@@ -75,7 +75,7 @@ const arena=(()=>{
   editing.push(here().b);here().b=b;message='';sync()
  }
  function editPlay(ai){
-  if(!pieces(a,1).length||!pieces(a,-1).length){message='Place au moins une pièce de chaque couleur.';sync();return}
+  if(!pieces(a,1).length||!pieces(a,-1).length){message='Place au moins une pièce de chaque couleur.';status();return}
   begin(a,side,ai?side:0,1)
  }
  function sync(){
@@ -92,7 +92,8 @@ const arena=(()=>{
   epoch++;busy=playing=false;pos=i;sync();respond()
  }
  function status(){
-  $('turn').textContent=mode==='edit'?'Composition':busy?'Coup en cours…':message||('Trait aux '+sideName(here().s).toLowerCase())
+  $('turn').textContent=mode==='edit'?(message||'Composition'):busy?'Coup en cours…':message||('Trait aux '+sideName(here().s).toLowerCase())
+  language.localize($('turn'))
   $('turn').classList.toggle('dark',here().s===-1)
   $('undoBtn').disabled=busy||(!route.length&&!(mode==='edit'?editing.length:pos))
  }
@@ -168,6 +169,7 @@ const arena=(()=>{
    if(id!==epoch||!$('modal').open||!$('scan'))return
    if(i%4===0){
     $('scan').textContent='Coups examinés · '+i+' / '+(seq.length-1)
+    language.localize($('scan'))
     await pause(1)
    }
    const f=seq[i],m=seq[i+1].m
@@ -236,6 +238,7 @@ const arena=(()=>{
  }
  function renderArena(){
   $('panel').innerHTML=mode==='edit'?editPanel():panel()
+  language.localize($('panel'))
   const active=$('panel').querySelector('.log .active')
   if(active)active.parentNode.scrollTop=active.offsetTop-25
   draw()
